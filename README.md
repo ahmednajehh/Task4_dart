@@ -1,53 +1,83 @@
-Dart OOP Tasks
+<h1 align="center">🎯 Dart OOP Tasks</h1>
 
-Five practice tasks covering object-oriented programming basics in Dart: classes, constructors, private attributes, getters, setters and input validation.
+<p align="center">Five hands-on exercises in object-oriented programming with Dart.</p>
 
-Tasks
-1. Bank Account
+<p align="center">
+  <img src="https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white" alt="Dart">
+  <img src="https://img.shields.io/badge/Topic-OOP-6f42c1" alt="OOP">
+  <img src="https://img.shields.io/badge/Tasks-5-2ea44f" alt="5 tasks">
+</p>
 
-BankAccount with private account_holder, account_number and balance.
+---
 
-Getters for all attributes, setter for the account holder
-deposit() and withdraw()
-Rejects zero or negative amounts, and withdrawals larger than the balance
-2. Employee Management
+## 📚 Overview
 
-Employee with private name, employee_id, salary and department.
+| # | Task | Classes | Concepts |
+|:-:|------|---------|----------|
+| 1 | Bank Account | `BankAccount` | Encapsulation, validation |
+| 2 | Employee Management | `Employee` | Getters and setters |
+| 3 | Animals | `Dog`, `Cat`, `Bird` | Classes and objects |
+| 4 | Student | `Student` | Range validation |
+| 5 | Employee Roles | `Employee`, `Manager`, `Developer` | Independent classes |
 
-Getters for all attributes, setter for salary
-Salary cannot be negative
-Methods to display information and increase the salary
-3. Animal Classes
+## 🧩 Class Diagram
 
-Three independent classes: Dog, Cat and Bird, each with name and age.
+```mermaid
+classDiagram
+    class BankAccount {
+        -String accountHolder
+        -String accountNumber
+        -double balance
+        +deposit(amount)
+        +withdraw(amount)
+    }
+    class Employee {
+        -String name
+        -String employeeId
+        -double salary
+        -String department
+        +displayInfo()
+        +increaseSalary(amount)
+    }
+    class Student {
+        -String name
+        -int studentId
+        -double grade
+        +displayDetails()
+    }
+    class Manager {
+        +int teamSize
+        +displayInfo()
+        +displayRole()
+    }
+    class Developer {
+        +String programmingLanguage
+        +displayInfo()
+        +displayRole()
+    }
+```
 
-Class	Sound
-Dog	Woof Woof
-Cat	Meow
-Bird	Tweet Tweet
+## ✅ Validation Rules
 
-Each class also has an eat() method.
+- Deposits and withdrawals must be greater than zero
+- A withdrawal cannot exceed the balance
+- Salary cannot be negative
+- Grade must be between 0 and 100
 
-4. Student
+## 🚀 Run
 
-Student with private name, student_id and grade.
+Install the [Dart SDK](https://dart.dev/get-dart), then run the file that contains `main()`:
 
-Getters for all attributes, setters for name and grade
-Grade must be between 0 and 100; invalid values are rejected and the old grade is kept
-Method to display details
-5. Employee Roles
-
-Three independent classes: Employee, Manager and Developer.
-
-Employee: private salary that cannot be negative
-Manager: adds team_size and displays its role
-Developer: adds programming_language and displays its role
-Test with one employee, one manager and two developers
-How to Run
-
-Install the Dart SDK, then run the file that contains main():
-
-bash
+```bash
 dart run main.dart
+```
 
-Replace main.dart with your file name. You can also paste the code into DartPad.
+Replace `main.dart` with your file name, or paste the code into [DartPad](https://dartpad.dev).
+
+## 💡 Example
+
+```dart
+var student = Student('Ali', 101, 80);
+student.grade = 150; // Error: grade stays 80
+student.displayDetails();
+```
